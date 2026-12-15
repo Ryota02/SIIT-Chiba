@@ -1,0 +1,16 @@
+# Runtime dependencies
+torch>=2.0
+numpy
+opencv-python-headless
+pandas
+matplotlib
+tqdm
+
+# Jupyter notebook environment
+ipython
+ipykernel
+jupyterlab
+nbconvert
+
+# Segmentation Models
+segmentation-models-pytorch

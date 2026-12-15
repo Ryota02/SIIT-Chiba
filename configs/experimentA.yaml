@@ -1,0 +1,272 @@
+seed: 42
+
+data:
+  root: /media/share/Member/ueki/datasets/ellseg_iris_bbox
+  manifest: null
+  fold: null
+  categories:
+    - Tissue
+    - Healthy
+
+kfold:
+  manifests_dir: /media/share/Member/ueki/datasets/ellseg_iris_bbox/manifests/folds
+  master_manifest: /media/share/Member/ueki/datasets/ellseg_iris_bbox/manifests/master_manifest.csv
+  pattern: "fold_*.csv"
+
+  # make sure it's same as output.dir
+  summary_dir: outputs/experimentA
+  std_ddof: 1
+
+# outputs/<output.dir>/<models.output_name>/<experiment_name>
+output:
+  dir: experimentA # make sure it's same as output.dir
+  history_csv: history.csv
+  loss_curve: loss_curve.png
+  metric_curve: metric_curve.png
+  evaluation_dir: evaluation
+  experiment_name: auto
+  checkpoint: best_model.pt
+  prediction_dir: auto
+
+pipeline:
+  train:
+    enabled: true
+  evaluate:
+    enabled: true
+    split: test
+  predict:
+    enabled: true
+    split: test
+  combine_images:
+    enabled: true
+    split: test
+  continue_on_error: false
+
+training:
+  image_size: 512
+  epochs: 60
+  batch_size: 8
+
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+
+  num_workers: 0
+  threshold: 0.5
+
+  # tversky, bce_tversky, bce_dice
+  # loss:
+  #   name: tversky
+  #   alpha: 0.3
+  #   beta: 0.7
+  #   smooth: 1.0e-6
+  # loss: 
+  #   name: bce_dice
+  #   bce_weight: 0.5
+  #   dice_weight: 0.5
+  loss: 
+    name: bce_tversky
+    alpha: 0.4
+    beta: 0.6
+    smooth: 1.0e-6
+    tversky_weight: 0.5
+    bce_weight: 0.5
+
+  early_stopping:
+    enabled: true
+    patience: 20
+    min_delta: 0.001
+    min_epochs: 30
+
+  scheduler:
+    enabled: true
+    factor: 0.5
+    patience: 10
+
+preprocessing:
+  contrast:
+    enabled: false
+    method: clahe
+
+augmentation:
+  enabled: false
+
+sampling:
+  enabled: false
+  category_multiplier:
+    Tissue: 2.0
+    Healthy: 1.0
+
+synthetic:
+  enabled: false
+  include_real_tissue: true
+
+postprocessing:
+  region_growing_from_probability:
+    enabled: true
+    seed_threshold: 0.40
+    grow_threshold: 0.10
+    min_seed_area: 3
+    min_output_area: 10
+    connectivity: 8
+    close_kernel: 3
+    fallback_threshold: 0.50
+
+  # region_growing_from_intensity:
+  #   enabled: true
+  #   seed_threshold: 0.80
+  #   dark_threshold: 0.60
+  #   seed_tolerance: 0.10
+  #   region_tolerance: 0.15
+  #   local_tolerance: 0.10
+  #   blur_sigma: 1.0
+  #   min_seed_area: 3
+  #   min_output_area: 10
+
+  gvf:
+    enabled: true
+    probability_weight: 0.80
+    edge_sigma: 1.2
+    mu: 0.20
+    iterations: 80
+    dt: 0.10
+    snake_iterations: 100
+    alpha: 0.10
+    beta: 0.02
+    kappa: 1.0
+    snake_step: 0.25
+    max_step: 1.5
+    points: 120
+    bbox_margin: 20
+    min_component_area: 10
+    preserve_seed_threshold: 0.80
+
+models:
+  # unet_resnet34:
+  #   enabled: true
+  #   output_name: unet_resnet34
+  #   name: unet_resnet
+  #   backbone: resnet34
+  #   pretrained: true
+  #   in_channels: 1
+  #   out_channels: 1
+
+  unet_resnet50:
+    enabled: true
+    output_name: unet_resnet50
+    name: unet_resnet
+    backbone: resnet50
+    pretrained: true
+    in_channels: 1
+    out_channels: 1
+
+  # unet++_resnet34:
+  #   enabled: true
+  #   output_name: unet++_resnet34
+  #   name: unet++
+  #   backbone: resnet34
+  #   pretrained: true
+  #   in_channels: 1
+  #   out_channels: 1
+    
+  unet++_resnet50:
+    enabled: true
+    output_name: unet++_resnet50
+    name: unet++
+    backbone: resnet50
+    pretrained: true
+    in_channels: 1
+    out_channels: 1
+
+  # deeplabv3+_resnet34:
+  #   enabled: true
+  #   output_name: deeplabv3+_resnet34
+  #   name: deeplabv3+
+  #   backbone: resnet34
+  #   pretrained: true
+  #   in_channels: 1
+  #   out_channels: 1
+
+  # deeplabv3+_resnet50:
+  #   enabled: true
+  #   output_name: deeplabv3+_resnet50
+  #   name: deeplabv3+
+  #   backbone: resnet50
+  #   pretrained: true
+  #   in_channels: 1
+  #   out_channels: 1
+    
+  # fpn_resnet18:
+  #   enabled: true
+  #   output_name: fpn_resnet18
+  #   name: fpn
+  #   backbone: resnet18
+  #   pretrained: true
+  #   in_channels: 1
+  #   out_channels: 1
+
+  # fpn_resnet34:
+  #   enabled: true
+  #   output_name: fpn_resnet34
+  #   name: fpn
+  #   backbone: resnet34
+  #   pretrained: true
+  #   in_channels: 1
+  #   out_channels: 1
+
+  fpn_resnet50:
+    enabled: true
+    output_name: fpn_resnet50
+    name: fpn
+    backbone: resnet50
+    pretrained: true
+    in_channels: 1
+    out_channels: 1
+
+  # pspnet_resnet34:
+  #   enabled: true
+  #   output_name: pspnet_resnet34
+  #   name: pspnet
+  #   backbone: resnet34
+  #   pretrained: true
+  #   in_channels: 1
+  #   out_channels: 1
+
+  # pspnet_resnet50:
+  #   enabled: true
+  #   output_name: pspnet_resnet50
+  #   name: pspnet
+  #   backbone: resnet50
+  #   pretrained: true
+  #   in_channels: 1
+  #   out_channels: 1
+
+  # manet_resnet34:
+  #   enabled: true
+  #   output_name: manet_resnet34
+  #   name: manet
+  #   backbone: resnet34
+  #   pretrained: true
+  #   in_channels: 1
+  #   out_channels: 1
+
+  # manet_resnet50:
+  #   enabled: true
+  #   output_name: manet_resnet50
+  #   name: manet
+  #   backbone: resnet50
+  #   pretrained: true
+  #   in_channels: 1
+  #   out_channels: 1
+
+  # linknet_resnet34:
+  #   enabled: true
+  #   output_name: linknet_resnet34
+  #   name: linknet
+  #   backbone: resnet34
+  #   pretrained: true
+  #   in_channels: 1
+  #   out_channels: 1
+
+report:
+  split: test
+  rows_per_page: 4

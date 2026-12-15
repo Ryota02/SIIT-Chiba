@@ -1,0 +1,32 @@
+# Training outputs
+outputs/*
+!outputs/.gitkeep
+
+# Checkpoints
+*.pth
+*.pt
+*.ckpt
+
+# External
+external/*
+
+# Notebook
+notebook/ellseg_bbox_512mask_generate.ipynb
+
+# Python
+__pycache__/
+*.pyc
+
+# Environment
+.venv/
+venv/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints
