@@ -10,9 +10,6 @@ outputs/*
 # External
 external/*
 
-# Notebook
-notebook/ellseg_bbox_512mask_generate.ipynb
-
 # Python
 __pycache__/
 *.pyc
