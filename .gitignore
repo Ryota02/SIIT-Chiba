@@ -8,7 +8,7 @@ outputs/*
 *.ckpt
 
 # External
-external/*
+external/ellseg_offline*
 
 # Python
 __pycache__/
