@@ -15,7 +15,20 @@ Preprocess eye images using EllSeg for iris cropping, optional pupil removal, an
 git clone https://github.com/Ryota02/SIIT-Chiba.git
 cd SIIT-Chiba
 python -m pip install -r requirements.txt
+python external/download_ellseg.py
 jupyter lab
+```
+
+For offline use, create an asset bundle on a machine with Internet access:
+
+```bash
+python external/download_ellseg.py --zip
+```
+
+Transfer and extract the ZIP into `external/`, then verify the assets:
+
+```bash
+python external/download_ellseg.py --verify-only
 ```
 
 Use a PyTorch build compatible with your CUDA environment if GPU inference is required.
