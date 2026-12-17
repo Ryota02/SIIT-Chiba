@@ -522,6 +522,9 @@ def train_from_config(cfg):
                 early_stopping_counter = 0
         
                 print(f"[EarlyStopping] Improved Val Dice: {early_stopping_best_dice:.4f}")
+                
+            elif epoch <= early_stopping_min_epochs:
+                early_stopping_counter = 0
         
             else:
                 early_stopping_counter += 1

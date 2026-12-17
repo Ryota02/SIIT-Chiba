@@ -107,6 +107,15 @@ outputs/
                 └── output files ... 
 ```
 
+### 4. Compare the results
+
+Run the code below, you can get the pdf which contains all test images.
+
+```bash
+python3 scripts/combine_images.py --config configs/experimentA.yaml
+```
+
+
 ## Notes and References
 
 - Patient images, annotations, generated manifests, and pretrained weights are not included in this repository.
