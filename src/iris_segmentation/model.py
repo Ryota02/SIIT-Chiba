@@ -621,6 +621,20 @@ def build_model(
     in_channels = int(model_cfg.get("in_channels", 1))
     out_channels = int(model_cfg.get("out_channels", 1))
     
+    # ========================================================
+    # Attention U-Net
+    # ========================================================
+
+    if model_name == "attention_unet":
+        from src.iris_segmentation.attention_unet import AttentionUNet
+
+        return AttentionUNet(
+            in_channels=in_channels,
+            out_channels=out_channels,
+            base_channels=model_cfg.get("base_channels", 16),
+            num_gates=model_cfg.get("num_gates", 2),
+        )
+        
     if model_name == "unet_resnet":
         model = ResNetUNet(
             backbone=backbone,
