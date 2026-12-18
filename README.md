@@ -44,12 +44,22 @@ Prepare the input dataset with `Healthy/images/`, `Tissue/images/`, and `Tissue/
 ```python
 DATA_ROOT = Path("/path/to/original_dataset")
 OUTPUT_ROOT = Path("/path/to/output_dataset")
+PUPIL_FILL_MODE = "white"   # black, white, median, local_median, inpaint
 OUTPUT_IMAGE_VARIANT = "pupil_removed"  # or "original_crop"
 RUN_BATCH = True
 MAX_IMAGES = None
 ```
 
 Set `ALLOW_DOWNLOAD = True` to download the required EllSeg assets, or set `ASSET_DIR` to the local asset directory for offline use.
+
+### About `PUPIL_FILL_MODE`
+
+| Value | Process |
+| --- | --- |
+| black/white | paint pupil black/white |
+| median | Use the median of the pixels within the conventional elliptical region around the iris, excluding those in the pupil mask. |
+| local_median | Use the median value of the pixels within the ring outside the pupil that lie within the ellipse and were identified as part of the iris by EllSeg. |
+| inpaint | Interpolating from Surrounding Pixels Using OpenCV's Telea Method |
 
 Run the notebook, review the results, and set `CONFIRM_SAVE = True` before running the final save cell.
 

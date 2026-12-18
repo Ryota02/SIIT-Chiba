@@ -1,7 +1,7 @@
 seed: 42
 
 data:
-  root: /media/share/Member/ueki/datasets/ellseg_iris_bbox/run_20261217_042738_667209
+  root: /media/share/Member/ueki/datasets/ellseg_iris_bbox/white
   manifest: null
   fold: null
   categories:
@@ -9,8 +9,8 @@ data:
     - Healthy
 
 kfold:
-  manifests_dir: /media/share/Member/ueki/datasets/ellseg_iris_bbox/run_20261217_042738_667209/manifests/folds
-  master_manifest: /media/share/Member/ueki/datasets/ellseg_iris_bbox/run_20261217_042738_667209/manifests/master_manifest.csv
+  manifests_dir: /media/share/Member/ueki/datasets/ellseg_iris_bbox/white/manifests/folds
+  master_manifest: /media/share/Member/ueki/datasets/ellseg_iris_bbox/white/manifests/master_manifest.csv
   pattern: "fold_*.csv"
 
   # make sure it's same as output.dir
